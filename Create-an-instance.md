@@ -75,8 +75,7 @@ TODO `/etc/apache2/sites-available/011-atlas.conf`
         Alias /ERROR/ /var/www/html/
         ErrorDocument 503 /ERROR/503.html
 
-        SetEnv proxy-sendchunked 1
-        LimitRequestBody 0
+        SetEnv proxy-sendchunked
         ProxyTimeout 3600
 </VirtualHost>
 ```
@@ -85,6 +84,9 @@ TODO `/etc/apache2/sites-available/011-atlas.conf`
 ## Setup Certbot
 
 TODO
+
+`RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}`
+
 
 ## Setup GameMapStorage 
 
