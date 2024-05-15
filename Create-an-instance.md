@@ -56,11 +56,31 @@ This script will :
 - Create a systemd service named `kestrel-gms.service`
 - Start the service
 
-This script can also used to upgrade the application. 
+This script can be also used to upgrade the application.
 
 ## Setup Apache2
 
-TODO
+TODO `/etc/apache2/sites-available/011-atlas.conf`
+
+
+```
+<VirtualHost *:80>
+        ProxyPreserveHost On
+        ProxyPass /ERROR/ !
+        ProxyPass / http://localhost:5090/
+        ProxyPassReverse / http://localhost:5090/
+        ServerName atlas.example.com # Change this value with your domain name
+        ErrorLog ${APACHE_LOG_DIR}/atlas-error.log
+        CustomLog ${APACHE_LOG_DIR}/atlas-access.log common
+        Alias /ERROR/ /var/www/html/
+        ErrorDocument 503 /ERROR/503.html
+
+        SetEnv proxy-sendchunked 1
+        LimitRequestBody 0
+        ProxyTimeout 3600
+</VirtualHost>
+```
+
 
 ## Setup Certbot
 
