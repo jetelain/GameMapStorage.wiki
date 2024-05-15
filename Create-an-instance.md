@@ -9,8 +9,36 @@ Note: This modes are not available, and will be introduced by [#11](https://gith
 
 # Installation
 
+## Prepare
+
+In order to install GameMapStorage on your community server, you will require :
+
+- Linux server with Ubuntu 24+ (can work with other distributions, but commands to install will be different)
+  - 2 GHz CPU or more
+  - 8 GB RAM or more
+  - 100 GB disk or more
+- SSH client such as PuTTY
+- SFTP client such as FileZilla
+- User account on server with "sudo" rights and SSH access
+
+## Get a Steam API Key
+
+Go to https://steamcommunity.com/dev/apikey to get an API Key. This information will be requested by the install script.
+
+You will also need you Steam Id (steamID64). Various web-sites like https://steamid.io/ can help you get your SteamID64.
+
+## Install GameMapStorage 
+
+Download and run the [setup/setup.sh](https://raw.githubusercontent.com/jetelain/GameMapStorage/main/setup/setup.sh) script.
+
+## Setup Apache2
+
 TODO
 
-# Setup
+## Setup Certbot
+
+TODO
+
+## Setup GameMapStorage 
 
 TODO
