@@ -8,12 +8,6 @@ It's the general purpose successor of [Arma3Map](https://github.com/jetelain/Arm
 
 ## For End Users
 
-- [Ask a new map or layer](Add a new map or layer)
-
 ## For Developers
 
-- [Migrate from Arma3Map](Migrate from Arma3Map)
-
 ## For Community Administrators
-
-- [Host a GameMapStorage instance](Host a GameMapStorage instance)
