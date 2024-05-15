@@ -14,7 +14,7 @@ It's the general purpose successor of [Arma3Map](https://github.com/jetelain/Arm
 
 ## For Community Administrators
 
-- [Create a custom GameMapStorage instance](Create-an-instance)
+- [Create a community GameMapStorage instance](Create-an-instance)
 
 ## Need help ?
 
