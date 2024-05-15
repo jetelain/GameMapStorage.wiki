@@ -21,6 +21,12 @@ In order to install GameMapStorage on your community server, you will require :
 - SFTP client such as FileZilla
 - User account on server with "sudo" rights and SSH access
 
+## Install .NET SDK
+
+```
+sudo apt-get install -y dotnet-sdk-8.0
+```
+
 ## Get a Steam API Key
 
 Go to https://steamcommunity.com/dev/apikey to get an API Key. This information will be requested by the install script.
@@ -30,6 +36,27 @@ You will also need you Steam Id (steamID64). Various web-sites like https://stea
 ## Install GameMapStorage 
 
 Download and run the [setup/setup.sh](https://raw.githubusercontent.com/jetelain/GameMapStorage/main/setup/setup.sh) script.
+
+```
+wget https://raw.githubusercontent.com/jetelain/GameMapStorage/main/setup/setup.sh
+chmod +x setup.sh
+./setup.sh
+```
+
+This script will :
+- Create directories
+  - `~/build` to checkout the repo and build the binary
+  - `/opt/GameMapStorage` to store the binary
+  - `/var/GameMapStorage` to store data (sqlite database and files)
+  - `/var/aspnet-keys` to store data protection keys
+- Checkout this repository
+- Build with dotnet SDK
+- Copy the binaries
+- Create a configuration file
+- Create a systemd service named `kestrel-gms.service`
+- Start the service
+
+This script can also used to upgrade the application. 
 
 ## Setup Apache2
 
