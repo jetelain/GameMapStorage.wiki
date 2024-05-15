@@ -13,3 +13,5 @@ It's the general purpose successor of [Arma3Map](https://github.com/jetelain/Arm
 - [Migrate from Arma3Map](Migrate-from-Arma3Map)
 
 ## For Community Administrators
+
+- [Create a custom GameMapStorage instance](Create-an-instance)
