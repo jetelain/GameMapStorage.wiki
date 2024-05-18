@@ -1,11 +1,11 @@
 # Introduction
 
 GameMapStorage have multiple working modes:
-- Primary : Administrators can add maps and layers, but cannot benefit from maps and layers from other nodes. It's the mode used by atlas.plan-ops.fr
-- Mirror : It's a read-only node, it replicates data from an other node and can serve as a fail-over or edge node.
-- Syndicated : Administrators can add maps and layers, and it includes maps and layers from subscribed nodes. It's the mode recommended for community nodes.
+- **Primary** : Administrators can add maps and layers, but cannot benefit from maps and layers from other nodes. It's the mode used by atlas.plan-ops.fr
+- **Mirror** : It's a read-only node, it replicates data from an other node and can serve as a fail-over or edge node.
+- **Syndicated** : Administrators can add maps and layers, and it includes maps and layers from subscribed nodes. It's the mode recommended for community nodes.
 
-Note: This modes are not available, and will be introduced by [#11](https://github.com/jetelain/GameMapStorage/pull/11)
+Note: The Syndicated mode is not yet available.
 
 # Installation
 
@@ -60,9 +60,17 @@ This script can be also used to upgrade the application.
 
 ## Setup Apache2
 
-TODO `/etc/apache2/sites-available/011-atlas.conf`
+Ensure that Apacche2 is installed with
+```
+sudo apt install apache2
+```
 
+Create a new Apache2 web site configuration, with 
+```
+sudo nano /etc/apache2/sites-available/011-atlas.conf
+```
 
+Copy-paste the following configuration:
 ```
 <VirtualHost *:80>
         ProxyPreserveHost On
@@ -80,14 +88,84 @@ TODO `/etc/apache2/sites-available/011-atlas.conf`
 </VirtualHost>
 ```
 
+Enable required apach2 mods with 
+```
+sudo a2enmod proxy proxy_http rewrite headers deflate
+```
+
+Then enable the web site with 
+```
+sudo a2ensite 011-atlas
+```
+
+Reload Apache2 configuration to make it effective with 
+```
+sudo systemctl reload apache2
+```
 
 ## Setup Certbot
 
-TODO
+Web browsers requires web sites to use https. https://certbot.eff.org/ is the easier way to get a working https server.
 
-`RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}`
+Install the certbot snap
+```
+sudo snap install --classic certbot
+```
 
+Configure your website
+```
+sudo certbot --apache
+```
+
+Once it's configured, edit the generated file with nano to add a `RequestHeader set` directive.
+```
+sudo nano /etc/apache2/sites-available/011-atlas-le-ssl.conf
+``` 
+
+Add this line below `ProxyTimeout 3600`
+```
+RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}
+```
+
+Reload Apache2 configuration to make it effective with 
+```
+sudo systemctl reload apache2
+```
 
 ## Setup GameMapStorage 
 
-TODO
+By default GameMapStorage will be configured as **Primary**
+
+### Set as Mirror
+
+Edit the configuration file with
+```
+nano /opt/GameMapStorage/appsettings.Production.json
+```
+
+At the end, adds `, "Data": { "Mirror": "https://atlas.plan-ops.fr/" }`
+```
+{
+  ...
+  "Admins": [
+    ...
+  ],
+  "Data": { "Mirror": "https://atlas.plan-ops.fr/" }
+}
+
+```
+
+Then restart the application
+```
+sudo systemctl restart kestrel-gms
+```
+
+Open the application with a browser, log with Steam, then in Admin menu go to Tasks. 
+
+Click on "Update Mirror".  First database update can take up to 1 minute.
+
+Data replication will take from 1 to 2 hours.
+
+### Set as syndicated
+
+Not yet supported.
