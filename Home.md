@@ -20,8 +20,8 @@ It's the general purpose successor of [Arma3Map](https://github.com/jetelain/Arm
 ## For Developers
 
 - [Migrate from Arma3Map](Migrate-from-Arma3Map)
-- Use API to get map and layers data
-- Use JavaScript toolkit to integrate a map on a web page
+- [Use API to get map and layers data](API)
+- [Use JavaScript toolkit to integrate a map on a web page](JavaScript-Toolkit)
 
 ## Need help ?
 
