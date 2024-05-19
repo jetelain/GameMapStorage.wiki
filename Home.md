@@ -8,6 +8,8 @@ It's the general purpose successor of [Arma3Map](https://github.com/jetelain/Arm
 
 ## For End Users
 
+- [Ask for a new Arma 3 map](https://github.com/jetelain/GameMapStorage.Arma3/issues/new?assignees=jetelain&labels=new+map&projects=&template=ask-for-a-new-arma-3-map.md&title=Add+new+map+%5Bname+of+the+map%5D)
+
 ## For Developers
 
 - [Migrate from Arma3Map](Migrate-from-Arma3Map)
