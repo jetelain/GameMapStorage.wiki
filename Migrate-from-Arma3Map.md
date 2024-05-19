@@ -1,5 +1,7 @@
 # Migrate from Arma3Map
 
+## Custom applications
+
 GameMapStore includes backward compatibles scripts for applications designed with Arma3Map.
 
 You have to change the base path of scripts references.
