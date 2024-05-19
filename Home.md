@@ -10,16 +10,18 @@ It's the general purpose successor of [Arma3Map](https://github.com/jetelain/Arm
 
 - [Ask for a new Arma 3 map](https://github.com/jetelain/GameMapStorage.Arma3/issues/new?assignees=jetelain&labels=new+map&projects=&template=ask-for-a-new-arma-3-map.md&title=Add+new+map+%5Bname+of+the+map%5D)
 
-## For Developers
-
-- [Migrate from Arma3Map](Migrate-from-Arma3Map)
-- Use API to get map and layers data
-- Use JavaScript toolkit to integrate a map on a web page
 
 ## For Community Administrators
 
 - [Create a community GameMapStorage instance](Create-an-instance)
 - [Export a map from Arma 3 and import it on a GameMapStore instance](https://github.com/jetelain/GameMapStorage.Arma3/wiki)
+- [Migrate a community ArmaTacMap instance](Migrate-from-Arma3Map)
+
+## For Developers
+
+- [Migrate from Arma3Map](Migrate-from-Arma3Map)
+- Use API to get map and layers data
+- Use JavaScript toolkit to integrate a map on a web page
 
 ## Need help ?
 
