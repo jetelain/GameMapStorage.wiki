@@ -15,6 +15,7 @@ It's the general purpose successor of [Arma3Map](https://github.com/jetelain/Arm
 ## For Community Administrators
 
 - [Create a community GameMapStorage instance](Create-an-instance)
+- [Export a map from Arma 3 and import it on a GameMapStore instance](https://github.com/jetelain/GameMapStorage.Arma3/wiki)
 
 ## Need help ?
 
