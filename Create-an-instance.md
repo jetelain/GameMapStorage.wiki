@@ -47,8 +47,8 @@ This script will :
 - Create directories
   - `~/build` to checkout the repo and build the binary
   - `/opt/GameMapStorage` to store the binary
-  - `/var/GameMapStorage` to store data (sqlite database and files)
-  - `/var/aspnet-keys` to store data protection keys
+  - `/var/www/GameMapStorage` to store data (sqlite database and files)
+  - `/var/www/aspnet-keys` to store data protection keys
 - Checkout this repository
 - Build with dotnet SDK
 - Copy the binaries
