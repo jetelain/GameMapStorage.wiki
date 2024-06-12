@@ -20,13 +20,13 @@ If you get Http 429 (Too Many Requests), or Http 503 (Service Unavailable):
 
 ## GET `games`
 
-List supported games.
+Lists supported games.
 
 Example: https://atlas.plan-ops.fr/api/v1/games
 
 ## GET `games/{id or name}`
 
-Give game informations, standard colors and standard markers.
+Gives game informations, standard colors and standard markers.
 
 Examples: 
 - https://atlas.plan-ops.fr/api/v1/games/arma3
@@ -34,7 +34,7 @@ Examples:
 
 ## GET `games/{id or name}/maps`
 
-List game maps and available layers.
+Lists game maps and available layers.
 
 Examples: 
 - https://atlas.plan-ops.fr/api/v1/games/arma3/maps
@@ -42,7 +42,7 @@ Examples:
 
 ## GET `games/{id or name}/maps/{id or name}`
 
-List map layers and locations.
+Gives map informations, layers and locations.
 
 Examples:
 - https://atlas.plan-ops.fr/api/v1/games/arma3/maps/abramia
