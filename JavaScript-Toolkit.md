@@ -1,1 +1,1 @@
-JavaScript Toolkit
+JavaScript Toolkit is still being developed.
