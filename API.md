@@ -18,6 +18,8 @@ If you get Http 429 (Too Many Requests), or Http 503 (Service Unavailable):
 
 # Endpoints
 
+[OpenApi 3 Description](https://raw.githubusercontent.com/jetelain/GameMapStorage/main/GameMapStorageWebSite/openapi.json)
+
 ## GET `games`
 
 Lists supported games.
